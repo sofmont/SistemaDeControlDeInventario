@@ -149,5 +149,19 @@ namespace SistemaDeControlDeInventario
             txtPrecio.Text = dgvProductos.Rows[e.RowIndex].Cells["Precio"].Value?.ToString();
             txtCantidad.Text = dgvProductos.Rows[e.RowIndex].Cells["Cantidad"].Value?.ToString();
         }
+
+        private void txtBuscar_TextChanged(object sender, EventArgs e)
+        {
+            string filtro = txtBuscar.Text.Trim().ToLower();
+
+            var resultado = productos.Where(p =>
+                p.Nombre.ToLower().Contains(filtro) ||
+                p.Precio.ToString().Contains(filtro) ||
+                p.Cantidad.ToString().Contains(filtro)
+            ).ToList();
+
+            dgvProductos.DataSource = null;
+            dgvProductos.DataSource = resultado;
+        }
     }
 }
